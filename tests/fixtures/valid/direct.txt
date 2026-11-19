@@ -1,0 +1,4 @@
+nb_drones: 4
+start_hub: s 0 0
+end_hub: e 1 0
+connection: s-e [max_link_capacity=3]

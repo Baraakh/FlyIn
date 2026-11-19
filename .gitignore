@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.coverage
+htmlcov/
+
+# Local reference material, not part of the submission
+en.subject.pdf
+evaluation.md

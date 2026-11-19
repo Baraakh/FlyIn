@@ -1,0 +1,6 @@
+# leading comment
+
+nb_drones: 1   # one drone
+start_hub: s 0 0 [color=green]  # start
+end_hub: e 1 0 [color=red]
+connection: s-e # direct

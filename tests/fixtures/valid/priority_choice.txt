@@ -1,0 +1,10 @@
+# Two equally long routes; the priority one must be preferred
+nb_drones: 1
+start_hub: s 0 0
+hub: plain 1 1
+hub: fast 1 -1 [zone=priority]
+end_hub: e 2 0
+connection: s-plain
+connection: s-fast
+connection: plain-e
+connection: fast-e
