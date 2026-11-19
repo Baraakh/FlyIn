@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <login>.*
+*This project has been created as part of the 42 curriculum by Bkhilo.*
 
 # Fly-in
 
@@ -112,7 +112,7 @@ D2-goal D3-goal D4-roof2 D5-tunnelB
 D4-goal D5-goal
 ```
 
-## Algorithm and implementation strategy
+## Algorithm explanation
 
 ### Rule model
 
@@ -284,23 +284,24 @@ restricted zones.
 
 ## Resources
 
-- P. E. Hart, N. J. Nilsson, B. Raphael, *A Formal Basis for the Heuristic
-  Determination of Minimum Cost Paths* (1968): A* search.
-- E. W. Dijkstra, *A note on two problems in connexion with graphs* (1959).
-- D. Silver, *Cooperative Pathfinding* (AIIDE 2005): space-time A* with a
+- [Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
+  (Red Blob Games): BFS, Dijkstra and A* explained visually.
+- [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
+  (Wikipedia).
+- [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
+  (Wikipedia).
+- [Multi-agent pathfinding](https://en.wikipedia.org/wiki/Multi-agent_pathfinding)
+  (Wikipedia): routing many agents without collisions, the idea behind the
   reservation table.
-- J. Li et al., *Anytime Multi-Agent Path Finding via Large Neighborhood
-  Search* (IJCAI 2021): the LNS repair idea.
-- L. R. Ford, D. R. Fulkerson, *Flows in Networks* (1962): flows over time
-  and the throughput arguments behind the lower bound.
-- Python documentation: `heapq`, `dataclasses`, `enum`, `argparse`, `typing`;
-  mypy and flake8 documentation.
+- Python documentation:
+  [heapq](https://docs.python.org/3/library/heapq.html),
+  [dataclasses](https://docs.python.org/3/library/dataclasses.html),
+  [enum](https://docs.python.org/3/library/enum.html),
+  [argparse](https://docs.python.org/3/library/argparse.html),
+  [typing](https://docs.python.org/3/library/typing.html).
+- [mypy documentation](https://mypy.readthedocs.io/) and
+  [flake8 documentation](https://flake8.pycqa.org/).
 
 ### Use of AI
 
-An AI assistant (Claude) was used to analyse the subject, design the
-architecture, write the code, tests and this README, and run the
-benchmarks and random stress tests. Every rule interpretation (end-of-turn
-capacity, link capacity counted on departure, restricted crossings) was
-checked against the subject's examples, and the results are certified by
-the independent rule checker and the exhaustive solver.
+AI was used to generate the initial README draft.
