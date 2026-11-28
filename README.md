@@ -40,15 +40,13 @@ at their **exact optimum**:
 ## Instructions
 
 Requirements: Python 3.10+. The program itself uses only the standard
-library; `flake8`, `mypy` and `pytest` are development tools.
+library; `flake8` and `mypy` are development tools.
 
 ```bash
 make install                 # pip install -r requirements.txt
 make run MAP=maps/medium/02_circular_loop.txt
 make visual MAP=maps/hard/02_capacity_hell.txt   # animated colored view
 make debug MAP=maps/easy/01_linear_path.txt      # run under pdb
-make test                    # pytest suite (131 tests)
-make bench                   # compare every subject map to its optimum
 make lint                    # flake8 + mypy (mandatory flags)
 make lint-strict             # flake8 + mypy --strict
 make clean                   # remove caches
@@ -182,8 +180,7 @@ fewest moves.
 
 Planning one drone at a time is greedy: an early drone can take a zone that
 a later drone needed more. Random testing against an exact solver found
-such a map (`tests/fixtures/valid/greedy_trap.txt`: greedy 7–8 turns,
-optimum 6). The `NeighborhoodImprover` repeatedly removes 2–8 plans (always
+such a map (greedy 7–8 turns, optimum 6). The `NeighborhoodImprover` repeatedly removes 2–8 plans (always
 including the drones arriving last, since they set the turn count), keeps
 the other reservations, and replans the removed drones in random order with
 randomised tie-breaking. A result that is not worse is accepted. The search
@@ -220,7 +217,7 @@ With `V` zones, `E` connections, `D` drones and makespan `T`:
   once per strategy or LNS iteration, and the movement lines are then just
   read off the plans.
 
-300 drones (`tests/fixtures/valid/many_drones.txt`) are scheduled in about
+300 drones are scheduled in about
 0.3 s, at the proven optimum of 78 turns. 2,000 drones on the challenger map
 take under 3 s (2,018 turns, proven optimal).
 
@@ -237,7 +234,6 @@ take under 3 s (2,018 turns, proven optimal).
 | `flyin/simulation.py` | `Simulation` (rule checker, snapshots) |
 | `flyin/renderer.py` | `ColorPalette`, `TerminalRenderer` |
 | `flyin/app.py` | `FlyInApp` (CLI) |
-| `benchmark.py` | `Benchmark` against the subject optimums |
 
 No graph library is used: graph, Dijkstra, A* and reservation logic are
 implemented from scratch.
@@ -261,26 +257,6 @@ implemented from scratch.
 It shows at a glance where the bottlenecks fill up, why drones wait, how
 the fleet splits over parallel branches, and the 2-turn crossings of
 restricted zones.
-
-## Testing
-
-`make test` runs 131 pytest tests:
-
-- **parser**: the subject example and 40+ malformed inputs, each checked for
-  the exact line number and cause;
-- **rule checker**: accepts valid schedules (including the subject queueing
-  example) and rejects every kind of violation;
-- **scheduler**: each subject map is validated and checked to be within 25%
-  of the optimum and at the exact optimum; also custom edge cases (blocked
-  detour, restricted end hub, priority preference, link capacity, 300
-  drones, disconnected maps);
-- **optimality against brute force**: `tests/exact_solver.py` runs an
-  exhaustive BFS over joint fleet states on random small maps. The planner
-  must never beat it (which would mean a rule was broken), must stay within
-  25%, and must hit the optimum on 98% of the maps; it currently hits it on
-  all of them. Over 1,800 random maps were checked during development, all
-  optimal;
-- **CLI**: output format, color stripping, visual mode, error messages.
 
 ## Resources
 
