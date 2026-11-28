@@ -43,14 +43,18 @@ Requirements: Python 3.10+. The program itself uses only the standard
 library; `flake8` and `mypy` are development tools.
 
 ```bash
-make install                 # pip install -r requirements.txt
-make run MAP=maps/medium/02_circular_loop.txt
-make run MAP=maps/hard/02_capacity_hell.txt ARGS="--visual --delay 0.3"   # animated view
-make debug MAP=maps/easy/01_linear_path.txt      # run under pdb
-make lint                    # flake8 + mypy (mandatory flags)
-make lint-strict             # flake8 + mypy --strict
-make clean                   # remove caches
+make install                                   # pip install -r requirements.txt
+make run                                       # default map: hard/03_ultimate_challenge
+make run MAP=maps/medium/02_circular_loop.txt  # any map
+make run MAP=maps/hard/02_capacity_hell.txt ARGS="--visual --delay 0.3"
+make debug MAP=maps/easy/01_linear_path.txt    # run under pdb
+make lint                                      # flake8 + mypy (mandatory flags)
+make lint-strict                               # flake8 + mypy --strict
+make clean                                     # remove caches
 ```
+
+`MAP` selects the map file and `ARGS` passes extra options (listed below) to
+the program.
 
 Direct use:
 
@@ -179,12 +183,13 @@ fewest moves.
 ### 4. Large Neighbourhood Search repair
 
 Planning one drone at a time is greedy: an early drone can take a zone that
-a later drone needed more. Random testing against an exact solver found
-such a map (greedy 7–8 turns, optimum 6). The `NeighborhoodImprover` repeatedly removes 2–8 plans (always
-including the drones arriving last, since they set the turn count), keeps
-the other reservations, and replans the removed drones in random order with
-randomised tie-breaking. A result that is not worse is accepted. The search
-is seeded, so results are reproducible.
+a later drone needed more. Comparing the planner with an exhaustive solver
+on small random maps during development found such a map (greedy 7–8
+turns, optimum 6). The `NeighborhoodImprover` repeatedly removes 2–8 plans
+(always including the drones arriving last, since they set the turn count),
+keeps the other reservations, and replans the removed drones in random order
+with randomised tie-breaking. A result that is not worse is accepted. The
+search is seeded, so results are reproducible.
 
 ### 5. Proven lower bound: early stop
 
@@ -217,9 +222,8 @@ With `V` zones, `E` connections, `D` drones and makespan `T`:
   once per strategy or LNS iteration, and the movement lines are then just
   read off the plans.
 
-300 drones are scheduled in about
-0.3 s, at the proven optimum of 78 turns. 2,000 drones on the challenger map
-take under 3 s (2,018 turns, proven optimal).
+The approach scales to large fleets: 2,000 drones on the challenger map are
+solved in under 3 s (2,018 turns, proven optimal).
 
 ### Object-oriented design
 
