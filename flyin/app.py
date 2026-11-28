@@ -1,6 +1,8 @@
 """Command line application wiring parser, scheduler and renderer."""
 
 import argparse
+import io
+import os
 import sys
 import time
 from typing import List, Optional, TextIO
@@ -89,7 +91,23 @@ class FlyInApp:
         except KeyboardInterrupt:
             self._err.write("Interrupted\n")
             return 130
+        except BrokenPipeError:
+            self._silence_closed_output()
         return 1
+
+    def _silence_closed_output(self) -> None:
+        """Stop writing to an output whose reader went away.
+
+        When the output is piped into a program that exits early (e.g.
+        ``| head``), further writes raise ``BrokenPipeError``. The stream
+        is pointed at ``/dev/null`` so that the final flush done by Python
+        at exit does not print a second error.
+        """
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, self._out.fileno())
+        except (OSError, ValueError, io.UnsupportedOperation):
+            pass
 
     def _execute(self, options: argparse.Namespace) -> int:
         """Parse, solve, validate and print."""
