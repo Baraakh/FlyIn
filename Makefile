@@ -2,16 +2,13 @@ PYTHON  ?= python3
 MAP     ?= maps/hard/03_ultimate_challenge.txt
 ARGS    ?=
 
-.PHONY: install run visual debug clean lint lint-strict
+.PHONY: install run debug clean lint lint-strict
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
 
 run:
 	$(PYTHON) fly_in.py $(MAP) $(ARGS)
-
-visual:
-	$(PYTHON) fly_in.py $(MAP) --visual --delay 0.3 $(ARGS)
 
 debug:
 	$(PYTHON) -m pdb fly_in.py $(MAP) $(ARGS)

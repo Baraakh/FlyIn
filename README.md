@@ -45,7 +45,7 @@ library; `flake8` and `mypy` are development tools.
 ```bash
 make install                 # pip install -r requirements.txt
 make run MAP=maps/medium/02_circular_loop.txt
-make visual MAP=maps/hard/02_capacity_hell.txt   # animated colored view
+make run MAP=maps/hard/02_capacity_hell.txt ARGS="--visual --delay 0.3"   # animated view
 make debug MAP=maps/easy/01_linear_path.txt      # run under pdb
 make lint                    # flake8 + mypy (mandatory flags)
 make lint-strict             # flake8 + mypy --strict
