@@ -63,10 +63,17 @@ class ColorPalette:
         self.enabled: bool = enabled
 
     def rgb(self, name: Optional[str]) -> Optional[Tuple[int, int, int]]:
-        """Resolve a color name into RGB values (None for no color)."""
+        """Resolve a color name into RGB values.
+
+        Returns:
+            None for no color: a missing color or ``none``, the default
+            value named by the subject.
+        """
         if not name:
             return None
         lowered = name.lower()
+        if lowered == "none":
+            return None
         if lowered in self.KNOWN:
             return self.KNOWN[lowered]
         digest = hashlib.md5(lowered.encode("utf-8")).digest()
@@ -196,25 +203,31 @@ class TerminalRenderer:
 
         Each zone shows its occupancy (``count/capacity``, ``·`` empty,
         ``◦`` empty restricted, ``+`` empty priority, ``S``/``E`` for the
-        hubs) above its abbreviated name, in the zone color.
+        hubs) above its abbreviated name, in the zone color. Zones sharing
+        the same coordinates are drawn side by side, so none is hidden.
         """
         zones = list(self._network.zones.values())
-        xs = sorted({zone.x for zone in zones})
         ys = sorted({zone.y for zone in zones}, reverse=True)
-        columns = shutil.get_terminal_size((120, 40)).columns
-        width = max(5, min(self.CELL_WIDTH, columns // max(1, len(xs))))
         by_position: Dict[Tuple[int, int], List[Zone]] = {}
         for zone in zones:
             by_position.setdefault((zone.x, zone.y), []).append(zone)
+        stack: Dict[int, int] = {}
+        for (x, _), here in by_position.items():
+            stack[x] = max(stack.get(x, 0), len(here))
+        slots: List[Tuple[int, int]] = [
+            (x, index) for x in sorted(stack) for index in range(stack[x])
+        ]
+        columns = shutil.get_terminal_size((120, 40)).columns
+        width = max(5, min(self.CELL_WIDTH, columns // max(1, len(slots))))
         empty = " " * width
         rows: List[str] = []
         for y in ys:
             top: List[str] = []
             bottom: List[str] = []
-            for x in xs:
-                here = by_position.get((x, y))
-                if here:
-                    cell, label = self._cell(here[0], snapshot, width)
+            for x, index in slots:
+                here = by_position.get((x, y), [])
+                if index < len(here):
+                    cell, label = self._cell(here[index], snapshot, width)
                 else:
                     cell, label = empty, empty
                 top.append(cell)
